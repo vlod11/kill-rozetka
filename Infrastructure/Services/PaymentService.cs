@@ -24,7 +24,7 @@ namespace Infrastructure.Services
             _basketRepository = basketRepository;
 
         }
-        public async Task<CustomerBasket> CreateOrUpdatePaymentIntent(string basketId)
+        public async Task<CustomerBasket> CreateOrUpdatePaymentIntent(int basketId)
         {
             StripeConfiguration.ApiKey = _config["StripeSettings:SecretKey"];
             var basket = await _basketRepository.GetBasketAsync(basketId);
@@ -76,7 +76,7 @@ namespace Infrastructure.Services
                 await service.UpdateAsync(basket.PaymentIntentId, options);
             }
 
-            await _basketRepository.UpdateBasketAsync(basket);
+            await _basketRepository.PersistBasketAsync(basket);
             return basket;
         }
 

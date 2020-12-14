@@ -6,7 +6,7 @@ namespace Core.Interfaces
 {
     public interface IPaymentService
     {
-         Task<CustomerBasket> CreateOrUpdatePaymentIntent(string basketId);
+         Task<CustomerBasket> CreateOrUpdatePaymentIntent(int basketId);
          Task<Order> UpdatePaymentOrderSucceeded(string paymentIntentId);
          Task<Order> UpdatePaymentOrderFailed(string paymentIntentId);
     }

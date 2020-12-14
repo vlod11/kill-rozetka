@@ -3,37 +3,47 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Core.Entities;
 using Core.Interfaces;
-using StackExchange.Redis;
 
 namespace Infrastructure.Data
 {
     public class BasketRepository : IBasketRepository
     {
-        private readonly IDatabase _database;
-        public BasketRepository(IConnectionMultiplexer redis)
+        private readonly IUnitOfWork unitOfWork;
+        public BasketRepository(IUnitOfWork unitOfWork)
         {
-            _database = redis.GetDatabase();
+            this.unitOfWork = unitOfWork;
         }
 
-        public async Task<bool> DeleteBasketAsync(string basketId)
+        public async Task<bool> DeleteBasketAsync(int basketId)
         {
-            return await _database.KeyDeleteAsync(basketId);
+            CustomerBasket basket = await GetBasketAsync(basketId);
+            
+            unitOfWork.Repository<CustomerBasket>().Delete(basket);
+
+            return unitOfWork.Complete().IsCompletedSuccessfully;
         }
 
-        public async Task<CustomerBasket> GetBasketAsync(string basketId)
+        public async Task<CustomerBasket> GetBasketAsync(int basketId)
         {
-            var data = await _database.StringGetAsync(basketId);
-            return data.IsNullOrEmpty ? null : JsonSerializer.Deserialize<CustomerBasket>(data);
+            var data = await unitOfWork.Repository<CustomerBasket>().GetByIdAsync(basketId);
+            return data;
         }
 
-        public async Task<CustomerBasket> UpdateBasketAsync(CustomerBasket basket)
+        public async Task<CustomerBasket> PersistBasketAsync(CustomerBasket basket)
         {
-            // Basket will be available for 15 days in memory
-            var created = await _database.StringSetAsync(basket.Id, JsonSerializer.Serialize(basket), TimeSpan.FromDays(15));
+            var data = await GetBasketAsync(basket.Id);
+            
+            if (data != null)
+            {
+                unitOfWork.Repository<CustomerBasket>().Update(basket);
+            }
+            else
+            {
+                unitOfWork.Repository<CustomerBasket>().Add(basket);
+            }
+            await unitOfWork.Complete();
 
-            if (!created) return null;
-
-            return await GetBasketAsync(basket.Id);
+            return basket;
         }
     }
 }

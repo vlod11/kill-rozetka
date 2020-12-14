@@ -21,7 +21,7 @@ namespace Infrastructure.Services
             _basketRepository = basketRepository;
         }
 
-        public async Task<Order> CreateOrderAsync(string buyerEmail, int deliveryMethodId, string basketId, Address shippingAddress)
+        public async Task<Order> CreateOrderAsync(string buyerEmail, int deliveryMethodId, int basketId, Address shippingAddress)
         {
             // get basket from the repo
             var basket = await _basketRepository.GetBasketAsync(basketId);
@@ -48,7 +48,7 @@ namespace Infrastructure.Services
             if (existingOrder != null)
             {
                 _unitOfWork.Repository<Order>().Delete(existingOrder);
-                await _paymentService.CreateOrUpdatePaymentIntent(basket.PaymentIntentId);
+                await _paymentService.CreateOrUpdatePaymentIntent(basket.Id);
             }
 
             // create new order

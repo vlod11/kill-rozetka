@@ -18,22 +18,22 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<CustomerBasket>> GetBasketById(string id)
+        public async Task<ActionResult<CustomerBasket>> GetBasketById(int id)
         {
             var basket = await _basketRepository.GetBasketAsync(id);
-            return Ok(basket ?? new CustomerBasket(id));
+            return Ok(basket ?? new CustomerBasket() { Id = id });
         }
 
         [HttpPost]
-        public async Task<ActionResult<CustomerBasket>> UpdateBasket(CustomerBasketDTO basket)
+        public async Task<ActionResult<CustomerBasket>> PersistBasket(CustomerBasketDTO basket)
         {
             var customerBasket = _mapper.Map<CustomerBasketDTO, CustomerBasket>(basket);
-            var updatedBasket = await _basketRepository.UpdateBasketAsync(customerBasket);
+            var updatedBasket = await _basketRepository.PersistBasketAsync(customerBasket);
             return Ok(updatedBasket);
         }
 
         [HttpDelete]
-        public async Task DeleteBasketAsync(string id)
+        public async Task DeleteBasketAsync(int id)
         {
             await _basketRepository.DeleteBasketAsync(id);
         }

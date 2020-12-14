@@ -46,7 +46,7 @@ namespace API.Controllers
         [HttpGet("emailexists")]
         public async Task<ActionResult<bool>> CheckEmailExistsAsync([FromQuery] string email)
         {
-            return await _userManager.FindByEmailAsync(email) != null;
+                return await _userManager.FindByEmailAsync(email) != null;
         }
 
         [Authorize]
