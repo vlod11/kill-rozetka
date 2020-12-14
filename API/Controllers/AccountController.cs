@@ -113,7 +113,7 @@ namespace API.Controllers
                 UserName = registerDto.Email
             };
             var result = await _userManager.CreateAsync(user, registerDto.Password);
-            if (!result.Succeeded) return BadRequest(new APIResponse(400));
+            if (!result.Succeeded) return BadRequest(new APIResponse(400, message: "Password does not satisfy requirements"));
             return new UserDto
             {
                 DisplayName = registerDto.DisplayName,
