@@ -12,7 +12,7 @@ import { of } from 'rxjs';
   providedIn: 'root'
 })
 export class ShopService {
-  baseUrl = 'https://localhost:5001/api/';
+  baseUrl = 'http://localhost:5000/api/';
   // for caching
   products: IProduct[] = [];
   brands: IBrand[] = [];

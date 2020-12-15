@@ -1,5 +1,3 @@
-using System.Linq;
-using System.Security.Claims;
 using System.Threading.Tasks;
 using API.DTOs;
 using API.Errors;
@@ -46,7 +44,7 @@ namespace API.Controllers
         [HttpGet("emailexists")]
         public async Task<ActionResult<bool>> CheckEmailExistsAsync([FromQuery] string email)
         {
-            return await _userManager.FindByEmailAsync(email) != null;
+                return await _userManager.FindByEmailAsync(email) != null;
         }
 
         [Authorize]
@@ -113,7 +111,7 @@ namespace API.Controllers
                 UserName = registerDto.Email
             };
             var result = await _userManager.CreateAsync(user, registerDto.Password);
-            if (!result.Succeeded) return BadRequest(new APIResponse(400));
+            if (!result.Succeeded) return new BadRequestObjectResult(new APIValidationError { Errors = new[] { "Password does not satisfy requirements" } });
             return new UserDto
             {
                 DisplayName = registerDto.DisplayName,

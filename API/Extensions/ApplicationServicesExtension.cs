@@ -13,7 +13,6 @@ namespace API.Extensions
         public static IServiceCollection AddAppServices(this IServiceCollection services)
         {
             // caching needs to be singleton for any request
-            services.AddSingleton<IResponseCacheService, ResponseCacheService>();
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped(typeof(IEcommerceRepository<>), typeof(EcommerceRepository<>));
             services.AddScoped<IBasketRepository, BasketRepository>();
