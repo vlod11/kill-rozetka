@@ -35,7 +35,14 @@ namespace Infrastructure.Data
             
             if (data != null)
             {
-                unitOfWork.Repository<CustomerBasket>().Update(basket);
+                data.ShippingPrice = basket.ShippingPrice;
+                data.PaymentIntentId = basket.PaymentIntentId;
+                data.ClientSecret = basket.ClientSecret;
+                data.DeliveryMethodId = basket.DeliveryMethodId;
+
+                unitOfWork.Repository<CustomerBasket>().Update(data);
+
+
             }
             else
             {
