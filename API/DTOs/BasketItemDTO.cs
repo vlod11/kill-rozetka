@@ -4,7 +4,6 @@ namespace API.DTOs
 {
     public class BasketItemDTO
     {
-        [Required]
         public int Id { get; set; }
         [Required]
         public string ProductName { get; set; }

@@ -125,7 +125,7 @@ export class BasketService {
 
   private createBasket(): IBasket {
     const basket = new Basket();
-    localStorage.setItem('basket_id', basket.id);
+    localStorage.setItem('basket_id', basket.code);
     return basket;
   }
 
