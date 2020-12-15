@@ -1,5 +1,3 @@
-using System.Linq;
-using System.Security.Claims;
 using System.Threading.Tasks;
 using API.DTOs;
 using API.Errors;
@@ -113,7 +111,7 @@ namespace API.Controllers
                 UserName = registerDto.Email
             };
             var result = await _userManager.CreateAsync(user, registerDto.Password);
-            if (!result.Succeeded) return BadRequest(new APIResponse(400, message: "Password does not satisfy requirements"));
+            if (!result.Succeeded) return new BadRequestObjectResult(new APIValidationError { Errors = new[] { "Password does not satisfy requirements" } });
             return new UserDto
             {
                 DisplayName = registerDto.DisplayName,
