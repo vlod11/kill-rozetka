@@ -13,15 +13,15 @@ namespace Infrastructure.Identity
             {
                 var user = new AppUser
                 {
-                    DisplayName = "Rahul Sahay",
-                    Email = "rahul@sahay.com",
-                    UserName = "rahul@sahay.com",
+                    DisplayName = "Pavel Pavel",
+                    Email = "Pavel@Pavel.com",
+                    UserName = "Pavel@Pavel.com",
                     Address = new Address
                     {
-                        FirstName = "Rahul",
-                        LastName = "Sahay",
-                        Street = "17th Street",
-                        City = "Bangalore",
+                        FirstName = "Pavel",
+                        LastName = "Pavel",
+                        Street = "Pavel Pavel",
+                        City = "Dnipro",
                         State = "Karnataka",
                         Zipcode = "560012"
                     }
