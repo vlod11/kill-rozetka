@@ -2,7 +2,8 @@
 import { uuid } from 'uuidv4';
 
 export interface IBasket {
-    id: string;
+    id?: number;
+    code: string;
     items: IBasketItem[];
     clientSecret?: string;
     paymentIntentId?: string;
@@ -21,7 +22,7 @@ export interface IBasketItem {
   }
 
 export class Basket implements IBasket {
-    id = uuid();
+    code = uuid();
     items: IBasketItem[] = [];
    }
 

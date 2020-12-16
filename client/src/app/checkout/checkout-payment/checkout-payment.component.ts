@@ -69,7 +69,7 @@ export class CheckoutPaymentComponent implements AfterViewInit, OnDestroy {
 
   private getOrderToCreate(basket: IBasket) {
     return {
-      basketId: basket.id,
+      basketId: basket.code,
       deliveryMethodId: +this.checkoutForm
         .get('deliveryForm')
         .get('deliveryMethod').value, // for number, + is prefixed
